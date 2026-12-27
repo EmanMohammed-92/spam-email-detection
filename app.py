@@ -2,9 +2,11 @@ import streamlit as st
 from model.predict import inference
 
 st.title("📧 Spam Email Detection")
-text = st.text_area("Paste the email text here", height=200)
+subject = st.text_input("Subject (email metadata)")
+body = st.text_area("Email text", height=200)
 
 if st.button("Check"):
+    text = f"{subject} {body}"   # same format used in training
     if not text.strip():
         st.warning("Please enter some text.")
     else:
