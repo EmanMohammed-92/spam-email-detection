@@ -1,14 +1,23 @@
 # Spam Email Detection
-Classifies emails as Spam or Ham using character TF-IDF + Multinomial Naive Bayes, with a Streamlit app. English text only.
+This project classifies emails as Spam or Ham (non-spam) using the email subject and body. Text is converted into character-level TF-IDF features and classified with Multinomial Naive Bayes. A Streamlit app lets users paste an English email and see the prediction with its confidence score.
 
-## Dataset
-- [Enron Spam](https://github.com/MWiechmann/enron_spam_data) -> `data/enron_spam_data.csv`
-- Optional (not used in the current model): [Arabic Spam and Ham Tweets](https://data.mendeley.com/datasets/86x733xkb8)
+Features: email subject (metadata) and body text. English only.
+
+## Datasets
+- [Enron Spam](https://github.com/MWiechmann/enron_spam_data)
+- [SpamAssassin corpus](https://www.npmjs.com/package/@stdlib/datasets-spam-assassin)
+
+## Test results (Spam F1)
+| Source | F1 |
+|---|---|
+| Enron | 0.987 |
+| SpamAssassin | 0.934 |
 
 ## Run locally
     pip install -r requirements.txt
-    jupyter notebook final_project.ipynb   # optional: retrain (the trained model is included)
     streamlit run app.py
+
+To retrain, run `final_project.ipynb` on Google Colab (it downloads the data).
 
 ## Demo
 Not deployed yet.
