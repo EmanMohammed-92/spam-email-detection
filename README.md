@@ -20,4 +20,4 @@ Features: email subject (metadata) and body text. English only.
 To retrain, run `final_project.ipynb` on Google Colab (it downloads the data).
 
 ## Demo
-Not deployed yet.
+[Live App](https://spam-email-detection-99k4n23clmextunfkdvmaf.streamlit.app/)
