@@ -3,25 +3,27 @@ from model.predict import inference
 
 st.set_page_config(page_title="Spam Email Detection", page_icon="📧")
 
-# Airmail envelope look
+# Blue and white theme
 st.markdown("""
 <style>
-.stApp, header[data-testid="stHeader"] {background:#E9EFF7;}
-.stApp h1, .stApp p, .stApp label {color:#14284B;}
-.stripe {height:12px; border-radius:6px; margin-bottom:8px;
-  background:repeating-linear-gradient(135deg,#D64545 0 18px,#fff 18px 30px,#2456A6 30px 48px,#fff 48px 60px);}
-.stTextInput input, .stTextArea textarea {background:#fff !important; color:#14284B !important;}
-.stTextInput input::placeholder, .stTextArea textarea::placeholder {color:#6B7A94 !important;}
-.stButton button {width:100%; background:#2456A6; border:none;}
-.stButton button:hover {background:#14284B;}
+.stApp, header[data-testid="stHeader"] {background:#F3F8FF;}
+.stApp p, .stApp label {color:#0B2A5B;}
+.hero {background:linear-gradient(135deg,#0B3D91,#2F80ED); border-radius:18px;
+  padding:28px 20px; text-align:center; margin-bottom:18px;}
+.hero h1 {color:#fff; font-size:2rem; margin:0; padding:0;}
+.stApp .hero p {color:#fff; margin:8px 0 0;}
+.stTextInput input, .stTextArea textarea {background:#fff !important; color:#0B2A5B !important;}
+.stTextInput input::placeholder, .stTextArea textarea::placeholder {color:#6B7FA3 !important;}
+div[data-baseweb="input"], div[data-baseweb="textarea"] {border:2px solid #B9D3FA; border-radius:10px; background:#fff;}
+.stButton button {width:100%; background:#1656C0; border:none; border-radius:10px; padding:12px;}
+.stButton button:hover {background:#0B3D91;}
 .stButton button p {color:#fff; font-weight:600;}
-.result {padding:18px; border-radius:12px; background:#fff; border-left:10px solid; font-size:1.3rem; font-weight:700; color:#14284B;}
+.result {padding:20px; border-radius:14px; background:#fff; border:2px solid;
+  text-align:center; font-size:1.4rem; font-weight:700; color:#0B2A5B;}
 </style>
-<div class="stripe"></div>
+<div class="hero"><h1>📧 Spam Email Detection</h1>
+<p>Paste an English email to check whether it looks like spam.</p></div>
 """, unsafe_allow_html=True)
-
-st.title("📧 Spam Email Detection")
-st.write("Paste an English email to check whether it looks like spam.")
 
 subject = st.text_input("Subject (email metadata)", placeholder="e.g. Meeting on Monday")
 body = st.text_area("Email text", height=200, placeholder="Paste the message here")
